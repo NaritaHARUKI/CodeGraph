@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-foundation-01-02-PLAN.md
-last_updated: "2026-03-09T07:21:57.184Z"
+stopped_at: Completed 01-foundation-01-03-PLAN.md
+last_updated: "2026-03-09T07:27:39.623Z"
 last_activity: 2026-03-09 — Roadmap created, ready to begin Phase 1 planning
 progress:
   total_phases: 4
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
+  completed_plans: 3
   percent: 67
 ---
 
@@ -52,6 +52,7 @@ Progress: [███████░░░] 67%
 *Updated after each plan completion*
 | Phase 01-foundation P01 | 3 | 2 tasks | 11 files |
 | Phase 01-foundation P02 | 7 | 2 tasks | 7 files |
+| Phase 01-foundation P03 | 3min | 2 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -71,6 +72,9 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: writeConfig before initSchema in init command: .codegraph.json must exist before getDriver reads it
 - [Phase 01-foundation]: Docker context-aware socket via execa docker context inspect: supports Colima and non-default Docker runtimes
 - [Phase 01-foundation]: Fixed Neo4j password codegraph-local: hardcoded constant, not stored in .codegraph.json (committable)
+- [Phase 01-foundation]: z.toJSONSchema() for --json-schema flag: Zod v4 built-in avoids manual JSON Schema construction
+- [Phase 01-foundation]: stdio ['inherit','pipe','pipe'] for Claude CLI subprocess: stdin inherit prevents process hang
+- [Phase 01-foundation]: parseFile returns null on failure (not throws): callers check null, skip-and-warn strategy
 
 ### Pending Todos
 
@@ -84,6 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-09T07:21:57.182Z
-Stopped at: Completed 01-foundation-01-02-PLAN.md
+Last session: 2026-03-09T07:27:39.622Z
+Stopped at: Completed 01-foundation-01-03-PLAN.md
 Resume file: None

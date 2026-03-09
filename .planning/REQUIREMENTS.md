@@ -10,7 +10,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Initialization
 
 - [x] **INIT-01**: User can run `codegraph init` to start Neo4j via Docker, generate config, and verify connectivity in one command
-- [ ] **INIT-02**: User can run `codegraph status` to see Neo4j health, indexed node count, and last sync timestamp
+- [x] **INIT-02**: User can run `codegraph status` to see Neo4j health, indexed node count, and last sync timestamp
 - [x] **INIT-03**: User can configure project settings via `.codegraph.json` (committable, no secrets)
 
 ### Sync
@@ -18,7 +18,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **SYNC-01**: User can run `codegraph sync` to parse all project files via AI and populate the Neo4j graph with nodes and edges
 - [ ] **SYNC-02**: Subsequent `codegraph sync` runs only re-parse changed files (incremental sync via file hash tracking)
 - [ ] **SYNC-03**: Sync correctly handles deleted files by removing orphaned nodes from the graph (mark-and-sweep)
-- [ ] **SYNC-04**: AI parser extracts structured graph data (nodes and edges) from any language/framework using Claude structured outputs
+- [x] **SYNC-04**: AI parser extracts structured graph data (nodes and edges) from any language/framework using Claude structured outputs
 
 ### Graph Model
 
@@ -88,9 +88,9 @@ Deferred to future release. Tracked but not in current roadmap.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | INIT-01 | Phase 1 | Complete |
-| INIT-02 | Phase 1 | Pending |
+| INIT-02 | Phase 1 | Complete |
 | INIT-03 | Phase 1 | Complete |
-| SYNC-04 | Phase 1 | Pending |
+| SYNC-04 | Phase 1 | Complete |
 | GRPH-01 | Phase 1 | Complete |
 | GRPH-02 | Phase 1 | Complete |
 | GRPH-03 | Phase 1 | Complete |
