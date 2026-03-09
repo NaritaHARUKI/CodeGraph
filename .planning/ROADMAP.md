@@ -46,7 +46,11 @@ Plans:
   3. After a file is deleted, re-running `codegraph sync` removes its orphaned nodes from the graph
   4. User runs `codegraph impact users.email` and sees all affected components (endpoints, schemas, tests) grouped by type in a human-readable tree
   5. Impact analysis traverses from DBColumn through JSONSchema through Endpoint through Test in a single query
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Sync pipeline: file discovery, SHA-256 hashing, incremental parse, mark-and-sweep orphan deletion, codegraph sync command
+- [ ] 02-02-PLAN.md — Impact analysis: Cypher variable-length traversal query, chalk tree display, codegraph impact command
 
 ### Phase 3: Full CLI
 **Goal**: Users have a complete, polished CLI tool with natural language query, dead code detection, CI integration, and machine-readable output
@@ -76,7 +80,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/3 | In Progress|  |
-| 2. Core Graph | 0/TBD | Not started | - |
+| 1. Foundation | 3/3 | Complete |  |
+| 2. Core Graph | 0/2 | Planning | - |
 | 3. Full CLI | 0/TBD | Not started | - |
 | 4. MCP Server | 0/TBD | Not started | - |
