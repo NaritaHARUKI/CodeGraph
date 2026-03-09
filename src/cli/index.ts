@@ -1,5 +1,6 @@
 import { Command } from 'commander'
 import { makeInitCommand } from './commands/init.js'
+import { makeStatusCommand } from './commands/status.js'
 
 const program = new Command()
 
@@ -9,6 +10,7 @@ program
   .version('0.1.0')
 
 program.addCommand(makeInitCommand())
+program.addCommand(makeStatusCommand())
 
 program.parseAsync(process.argv).catch((err: Error) => {
   console.error(err.message)

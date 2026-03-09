@@ -1,0 +1,53 @@
+import { Command } from 'commander'
+import chalk from 'chalk'
+import { getDriver, closeDriver } from '../../neo4j/client.js'
+import { readConfig } from '../../core/config.js'
+
+export function makeStatusCommand(): Command {
+  return new Command('status')
+    .description('Show Neo4j health, indexed node count, and sync status')
+    .action(async () => {
+      // Check for config file first
+      let config
+      try {
+        config = await readConfig()
+      } catch {
+        console.error('CodeGraph not initialized. Run `codegraph init` first.')
+        process.exit(1)
+      }
+
+      const separator = '─'.repeat(32)
+
+      const driver = await getDriver()
+      try {
+        await driver.verifyConnectivity()
+
+        // Get total node count
+        const countResult = await driver.executeQuery(
+          'MATCH (n) RETURN count(n) AS total'
+        )
+        const totalNodes = Number(countResult.records[0].get('total') as bigint)
+
+        console.log('')
+        console.log(chalk.bold('CodeGraph Status'))
+        console.log(separator)
+        console.log(`  ${chalk.green('●')} Neo4j: ${chalk.green('Connected')}`)
+        console.log(`  URI:   ${config.neo4j.uri}`)
+        console.log(`  Nodes: ${totalNodes}`)
+        console.log(`  Sync:  Not synced yet`)
+        console.log(separator)
+        console.log('')
+      } catch (err) {
+        console.log('')
+        console.log(chalk.bold('CodeGraph Status'))
+        console.log(separator)
+        console.log(`  ${chalk.red('●')} Neo4j: ${chalk.red('Disconnected')}`)
+        console.log(`  URI:   ${config.neo4j.uri}`)
+        console.log(`  Run \`codegraph init\` to start Neo4j.`)
+        console.log(separator)
+        console.log('')
+      } finally {
+        await closeDriver()
+      }
+    })
+}
