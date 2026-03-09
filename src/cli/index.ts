@@ -3,6 +3,7 @@ import { makeInitCommand } from './commands/init.js'
 import { makeStatusCommand } from './commands/status.js'
 import { makeSyncCommand } from './commands/sync.js'
 import { makeImpactCommand } from './commands/impact.js'
+import { makeDeadCodeCommand } from './commands/dead-code.js'
 
 const program = new Command()
 
@@ -16,6 +17,7 @@ program.addCommand(makeInitCommand())
 program.addCommand(makeStatusCommand())
 program.addCommand(makeSyncCommand())
 program.addCommand(makeImpactCommand())
+program.addCommand(makeDeadCodeCommand())
 
 program.parseAsync(process.argv).catch((err: Error) => {
   console.error(err.message)
