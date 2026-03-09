@@ -1,6 +1,5 @@
 import Dockerode from 'dockerode'
-
-const docker = new Dockerode()
+import { execa } from 'execa'
 
 export const CONTAINER_NAME = 'codegraph-neo4j'
 export const NEO4J_IMAGE = 'neo4j:community'
@@ -10,25 +9,53 @@ export const NEO4J_PASSWORD = 'codegraph-local'
 const VOLUME_NAME = 'codegraph-neo4j-data'
 
 /**
+ * Resolve the Docker socket path from the active Docker context.
+ * Falls back to /var/run/docker.sock if context resolution fails.
+ */
+async function resolveDockerSocket(): Promise<string> {
+  try {
+    const result = await execa('docker', ['context', 'inspect', '--format', '{{.Endpoints.docker.Host}}'], {
+      timeout: 5000,
+    })
+    const host = result.stdout.trim()
+    if (host.startsWith('unix://')) {
+      return host.slice('unix://'.length)
+    }
+  } catch {
+    // Fall back to default
+  }
+  return '/var/run/docker.sock'
+}
+
+let _docker: Dockerode | null = null
+
+async function getDocker(): Promise<Dockerode> {
+  if (_docker === null) {
+    const socketPath = await resolveDockerSocket()
+    _docker = new Dockerode({ socketPath })
+  }
+  return _docker
+}
+
+/**
  * Verify Docker is available and running.
  * Throws with a clear message if Docker is not installed or not running.
  */
 export async function checkDocker(): Promise<void> {
   try {
-    await docker.ping()
+    // Use Docker CLI to check availability (handles contexts/Colima/Desktop)
+    await execa('docker', ['info'], { timeout: 10_000 })
   } catch (err) {
-    const error = err as NodeJS.ErrnoException
+    const error = err as NodeJS.ErrnoException & { exitCode?: number }
     if (error.code === 'ENOENT') {
       throw new Error(
         'Docker is not installed. Install from https://docs.docker.com/get-docker/'
       )
     }
-    if (error.code === 'ECONNREFUSED') {
-      throw new Error(
-        'Docker is installed but not running. Start Docker Desktop or the Docker daemon.'
-      )
-    }
-    throw err
+    // Docker CLI exists but daemon is not running
+    throw new Error(
+      'Docker is installed but not running. Start Docker Desktop or the Docker daemon.'
+    )
   }
 }
 
@@ -37,6 +64,8 @@ export async function checkDocker(): Promise<void> {
  * If it exists and is stopped, start it. Otherwise pull the image and create it.
  */
 export async function startNeo4j(): Promise<void> {
+  const docker = await getDocker()
+
   // Try to get existing container
   try {
     const container = docker.getContainer(CONTAINER_NAME)
@@ -66,7 +95,7 @@ export async function startNeo4j(): Promise<void> {
   }
 
   // Pull the image
-  await pullImage(NEO4J_IMAGE)
+  await pullImage(docker, NEO4J_IMAGE)
 
   // Create and start the container
   const container = await docker.createContainer({
@@ -95,7 +124,7 @@ export async function startNeo4j(): Promise<void> {
 /**
  * Pull a Docker image and wait for completion.
  */
-function pullImage(image: string): Promise<void> {
+function pullImage(docker: Dockerode, image: string): Promise<void> {
   return new Promise((resolve, reject) => {
     docker.pull(image, (err: Error | null, stream: NodeJS.ReadableStream) => {
       if (err) {
