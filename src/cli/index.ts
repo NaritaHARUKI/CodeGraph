@@ -5,6 +5,7 @@ import { makeSyncCommand } from './commands/sync.js'
 import { makeImpactCommand } from './commands/impact.js'
 import { makeDeadCodeCommand } from './commands/dead-code.js'
 import { makeQueryCommand } from './commands/query.js'
+import { makeCheckCommand } from './commands/check.js'
 
 const program = new Command()
 
@@ -20,6 +21,7 @@ program.addCommand(makeSyncCommand())
 program.addCommand(makeImpactCommand())
 program.addCommand(makeDeadCodeCommand())
 program.addCommand(makeQueryCommand())
+program.addCommand(makeCheckCommand())
 
 program.parseAsync(process.argv).catch((err: Error) => {
   console.error(err.message)
