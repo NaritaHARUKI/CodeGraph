@@ -1,7 +1,10 @@
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
-  entry: ['src/cli/index.ts'],
+  entry: {
+    index: 'src/cli/index.ts',
+    'mcp-server': 'src/mcp/server.ts',
+  },
   format: ['esm'],
   banner: {
     js: '#!/usr/bin/env node',
