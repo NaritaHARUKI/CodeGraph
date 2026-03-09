@@ -11,7 +11,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **INIT-01**: User can run `codegraph init` to start Neo4j via Docker, generate config, and verify connectivity in one command
 - [ ] **INIT-02**: User can run `codegraph status` to see Neo4j health, indexed node count, and last sync timestamp
-- [ ] **INIT-03**: User can configure project settings via `.codegraph.json` (committable, no secrets)
+- [x] **INIT-03**: User can configure project settings via `.codegraph.json` (committable, no secrets)
 
 ### Sync
 
@@ -22,8 +22,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Graph Model
 
-- [ ] **GRPH-01**: Graph supports node types: Service, Module, Endpoint, Function, JSONSchema, JSONField, DBTable, DBColumn, File, Test
-- [ ] **GRPH-02**: Graph supports edge types: CALLS, RETURNS, READS, WRITES, USES_SCHEMA, USES_TABLE, USES_COLUMN, IMPORTS, TESTS, HAS_FIELD, MAPS_TO
+- [x] **GRPH-01**: Graph supports node types: Service, Module, Endpoint, Function, JSONSchema, JSONField, DBTable, DBColumn, File, Test
+- [x] **GRPH-02**: Graph supports edge types: CALLS, RETURNS, READS, WRITES, USES_SCHEMA, USES_TABLE, USES_COLUMN, IMPORTS, TESTS, HAS_FIELD, MAPS_TO
 - [ ] **GRPH-03**: All graph writes use idempotent MERGE operations (re-sync never duplicates nodes)
 
 ### Impact Analysis
@@ -89,10 +89,10 @@ Deferred to future release. Tracked but not in current roadmap.
 |-------------|-------|--------|
 | INIT-01 | Phase 1 | Pending |
 | INIT-02 | Phase 1 | Pending |
-| INIT-03 | Phase 1 | Pending |
+| INIT-03 | Phase 1 | Complete |
 | SYNC-04 | Phase 1 | Pending |
-| GRPH-01 | Phase 1 | Pending |
-| GRPH-02 | Phase 1 | Pending |
+| GRPH-01 | Phase 1 | Complete |
+| GRPH-02 | Phase 1 | Complete |
 | GRPH-03 | Phase 1 | Pending |
 | SYNC-01 | Phase 2 | Pending |
 | SYNC-02 | Phase 2 | Pending |
