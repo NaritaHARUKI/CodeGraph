@@ -75,7 +75,10 @@ Plans:
   1. Claude Code can invoke `get_impact_of_change` without being explicitly prompted — it selects the tool organically when a change is made
   2. MCP tools are named from developer intent (e.g., `get_impact_of_change`, `sync_codebase`) not from internal query mechanics
   3. CodeGraph runs as an MCP Server that Claude Code connects to via project-scoped configuration
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 04-01-PLAN.md — MCP Server with three intent-named tools (get_impact_of_change, query_codebase, sync_codebase), .mcp.json registration, multi-entry tsup build
 
 ## Progress
 
@@ -87,4 +90,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation | 3/3 | Complete |  |
 | 2. Core Graph | 2/2 | Complete   | 2026-03-09 |
 | 3. Full CLI | 2/2 | Complete   | 2026-03-09 |
-| 4. MCP Server | 0/TBD | Not started | - |
+| 4. MCP Server | 0/1 | Not started | - |
