@@ -61,7 +61,11 @@ Plans:
   2. Any CLI command accepts `--json` and returns machine-readable output suitable for CI pipelines
   3. User runs `codegraph dead-code` and sees a list of nodes with zero incoming edges (unused code candidates)
   4. User runs `codegraph check` in a PR workflow and it reports breaking changes detected against the current graph
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Global --json flag, retrofit existing commands with JSON output, dead-code detection command
+- [ ] 03-02-PLAN.md — Natural language query via Claude CLI, breaking-change check command with baseline snapshot/diff
 
 ### Phase 4: MCP Server
 **Goal**: AI agents using Claude Code can query the CodeGraph graph and trigger syncs as natural tools during development sessions
@@ -82,5 +86,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete |  |
 | 2. Core Graph | 2/2 | Complete   | 2026-03-09 |
-| 3. Full CLI | 0/TBD | Not started | - |
+| 3. Full CLI | 0/2 | Planning complete | - |
 | 4. MCP Server | 0/TBD | Not started | - |
