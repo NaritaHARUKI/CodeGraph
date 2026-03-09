@@ -28,9 +28,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Impact Analysis
 
-- [ ] **IMPT-01**: User can run `codegraph impact <symbol>` to see all affected nodes grouped by type (Endpoint, Schema, DBColumn, Test, etc.)
-- [ ] **IMPT-02**: Impact analysis traverses cross-layer dependencies (DBColumn → JSONSchema → Endpoint → Test) in a single query
-- [ ] **IMPT-03**: Impact output displays as human-readable tree with depth levels and node types
+- [x] **IMPT-01**: User can run `codegraph impact <symbol>` to see all affected nodes grouped by type (Endpoint, Schema, DBColumn, Test, etc.)
+- [x] **IMPT-02**: Impact analysis traverses cross-layer dependencies (DBColumn → JSONSchema → Endpoint → Test) in a single query
+- [x] **IMPT-03**: Impact output displays as human-readable tree with depth levels and node types
 
 ### Query
 
@@ -97,9 +97,9 @@ Deferred to future release. Tracked but not in current roadmap.
 | SYNC-01 | Phase 2 | Complete |
 | SYNC-02 | Phase 2 | Complete |
 | SYNC-03 | Phase 2 | Complete |
-| IMPT-01 | Phase 2 | Pending |
-| IMPT-02 | Phase 2 | Pending |
-| IMPT-03 | Phase 2 | Pending |
+| IMPT-01 | Phase 2 | Complete |
+| IMPT-02 | Phase 2 | Complete |
+| IMPT-03 | Phase 2 | Complete |
 | QURY-01 | Phase 3 | Pending |
 | ADVN-01 | Phase 3 | Pending |
 | ADVN-02 | Phase 3 | Pending |

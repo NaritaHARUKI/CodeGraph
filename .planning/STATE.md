@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 02-core-graph-02-01-PLAN.md
-last_updated: "2026-03-09T08:12:02.389Z"
+stopped_at: Completed 02-core-graph-02-02-PLAN.md
+last_updated: "2026-03-09T08:17:29.698Z"
 last_activity: 2026-03-09 — Roadmap created, ready to begin Phase 1 planning
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 5
-  completed_plans: 4
+  completed_plans: 5
   percent: 67
 ---
 
@@ -54,6 +54,7 @@ Progress: [███████░░░] 67%
 | Phase 01-foundation P02 | 7 | 2 tasks | 7 files |
 | Phase 01-foundation P03 | 3min | 2 tasks | 6 files |
 | Phase 02-core-graph P01 | 4min | 2 tasks | 8 files |
+| Phase 02-core-graph P02 | 5min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -80,6 +81,10 @@ Recent decisions affecting current work:
 - [Phase 02-core-graph]: sweepOrphans count-then-delete pattern — avoids empty write transactions
 - [Phase 02-core-graph]: writeGraph backward compatible with WriteGraphOptions — Phase 1 callers unaffected
 - [Phase 02-core-graph]: Sequential file processing in pipeline — prevents overwhelming Claude CLI subprocess
+- [Phase 02-core-graph]: CONTAINS for impact symbol lookup — partial matching lets users type 'email' not full qualified name
+- [Phase 02-core-graph]: [*1..10] depth cap in impact traversal — prevents runaway Cypher on deeply-connected graphs
+- [Phase 02-core-graph]: min(length(p)) for depth instead of shortestPath() — simpler Cypher, equivalent correctness
+- [Phase 02-core-graph]: Label-grouped impact tree display — grouping by type (Endpoint, Test) is more actionable than by depth
 
 ### Pending Todos
 
@@ -93,6 +98,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-09T08:12:02.387Z
-Stopped at: Completed 02-core-graph-02-01-PLAN.md
+Last session: 2026-03-09T08:17:29.695Z
+Stopped at: Completed 02-core-graph-02-02-PLAN.md
 Resume file: None

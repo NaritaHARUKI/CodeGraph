@@ -13,7 +13,7 @@ CodeGraph is built in four phases that follow the dependency chain of its own ar
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Foundation** - Working Neo4j infrastructure, validated graph schema, and proven AI parser
-- [ ] **Phase 2: Core Graph** - Full sync pipeline with incremental updates and cross-layer impact analysis
+- [x] **Phase 2: Core Graph** - Full sync pipeline with incremental updates and cross-layer impact analysis (completed 2026-03-09)
 - [ ] **Phase 3: Full CLI** - Natural language query, dead code detection, check command, and machine-readable output
 - [ ] **Phase 4: MCP Server** - AI agent integration exposing graph operations as Claude Code tools
 
@@ -81,6 +81,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete |  |
-| 2. Core Graph | 1/2 | In Progress|  |
+| 2. Core Graph | 2/2 | Complete   | 2026-03-09 |
 | 3. Full CLI | 0/TBD | Not started | - |
 | 4. MCP Server | 0/TBD | Not started | - |
