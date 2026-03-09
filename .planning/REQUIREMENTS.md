@@ -38,8 +38,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### AI Integration
 
-- [ ] **AIML-01**: CodeGraph runs as an MCP Server, exposing impact/query/sync as tools for Claude Code
-- [ ] **AIML-02**: MCP tool names reflect developer intent (e.g., `get_impact_of_change`, not `query_graph`)
+- [x] **AIML-01**: CodeGraph runs as an MCP Server, exposing impact/query/sync as tools for Claude Code
+- [x] **AIML-02**: MCP tool names reflect developer intent (e.g., `get_impact_of_change`, not `query_graph`)
 
 ### Advanced
 
@@ -104,8 +104,8 @@ Deferred to future release. Tracked but not in current roadmap.
 | ADVN-01 | Phase 3 | Complete |
 | ADVN-02 | Phase 3 | Complete |
 | ADVN-03 | Phase 3 | Complete |
-| AIML-01 | Phase 4 | Pending |
-| AIML-02 | Phase 4 | Pending |
+| AIML-01 | Phase 4 | Complete |
+| AIML-02 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 19 total

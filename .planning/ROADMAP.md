@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 1: Foundation** - Working Neo4j infrastructure, validated graph schema, and proven AI parser
 - [x] **Phase 2: Core Graph** - Full sync pipeline with incremental updates and cross-layer impact analysis (completed 2026-03-09)
 - [x] **Phase 3: Full CLI** - Natural language query, dead code detection, check command, and machine-readable output (completed 2026-03-09)
-- [ ] **Phase 4: MCP Server** - AI agent integration exposing graph operations as Claude Code tools
+- [x] **Phase 4: MCP Server** - AI agent integration exposing graph operations as Claude Code tools (completed 2026-03-09)
 
 ## Phase Details
 
@@ -90,4 +90,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation | 3/3 | Complete |  |
 | 2. Core Graph | 2/2 | Complete   | 2026-03-09 |
 | 3. Full CLI | 2/2 | Complete   | 2026-03-09 |
-| 4. MCP Server | 0/1 | Not started | - |
+| 4. MCP Server | 1/1 | Complete   | 2026-03-09 |

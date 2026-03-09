@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 03-full-cli-02-PLAN.md
-last_updated: "2026-03-09T09:18:35.957Z"
+stopped_at: Completed 04-mcp-server-01-PLAN.md
+last_updated: "2026-03-09T09:49:42.141Z"
 last_activity: 2026-03-09 — Roadmap created, ready to begin Phase 1 planning
 progress:
   total_phases: 4
-  completed_phases: 3
-  total_plans: 7
-  completed_plans: 7
+  completed_phases: 4
+  total_plans: 8
+  completed_plans: 8
   percent: 67
 ---
 
@@ -57,6 +57,7 @@ Progress: [███████░░░] 67%
 | Phase 02-core-graph P02 | 5min | 2 tasks | 5 files |
 | Phase 03-full-cli P01 | 6min | 2 tasks | 8 files |
 | Phase 03-full-cli P02 | 3min | 2 tasks | 8 files |
+| Phase 04-mcp-server P01 | 3min | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -94,6 +95,9 @@ Recent decisions affecting current work:
 - [Phase 03-full-cli]: Empty graph pre-check via count(n): returns actionable error before calling Claude CLI subprocess
 - [Phase 03-full-cli]: Edge fingerprints as 'fromId->type->toId' strings: human-readable, sortable, diff-able without special data structures
 - [Phase 03-full-cli]: Additions not breaking: diffSnapshots only reports removals, new nodes/edges in live are never flagged
+- [Phase 04-mcp-server]: tsup object entry format over array: produces flat dist/index.js and dist/mcp-server.js required by .mcp.json
+- [Phase 04-mcp-server]: createServer() factory for testability: McpServer tools not inspectable after registration, export format functions + factory for unit testing
+- [Phase 04-mcp-server]: No onProgress for sync_codebase MCP tool: MCP transport has no TTY
 
 ### Pending Todos
 
@@ -107,6 +111,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-09T09:14:40.840Z
-Stopped at: Completed 03-full-cli-02-PLAN.md
+Last session: 2026-03-09T09:49:42.139Z
+Stopped at: Completed 04-mcp-server-01-PLAN.md
 Resume file: None
