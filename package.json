@@ -1,0 +1,48 @@
+{
+  "name": "codegraph",
+  "version": "0.1.0",
+  "description": "AI-native code dependency graph for impact analysis",
+  "type": "module",
+  "bin": {
+    "codegraph": "./dist/index.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli/index.ts",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NaritaHARUKI/CodeGraph.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/NaritaHARUKI/CodeGraph/issues"
+  },
+  "homepage": "https://github.com/NaritaHARUKI/CodeGraph#readme",
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "commander": "^14.0.3",
+    "dockerode": "^4.0.9",
+    "execa": "^9.6.1",
+    "neo4j-driver": "^6.0.1",
+    "ora": "^9.3.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/dockerode": "^4.0.1",
+    "@types/node": "^25.3.5",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
