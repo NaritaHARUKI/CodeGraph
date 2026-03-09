@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 02-core-graph-02-02-PLAN.md
-last_updated: "2026-03-09T08:20:59.802Z"
+stopped_at: Completed 03-full-cli-01-PLAN.md
+last_updated: "2026-03-09T09:08:17.345Z"
 last_activity: 2026-03-09 — Roadmap created, ready to begin Phase 1 planning
 progress:
   total_phases: 4
   completed_phases: 2
-  total_plans: 5
-  completed_plans: 5
+  total_plans: 7
+  completed_plans: 6
   percent: 67
 ---
 
@@ -55,6 +55,7 @@ Progress: [███████░░░] 67%
 | Phase 01-foundation P03 | 3min | 2 tasks | 6 files |
 | Phase 02-core-graph P01 | 4min | 2 tasks | 8 files |
 | Phase 02-core-graph P02 | 5min | 2 tasks | 5 files |
+| Phase 03-full-cli P01 | 6min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -85,6 +86,9 @@ Recent decisions affecting current work:
 - [Phase 02-core-graph]: [*1..10] depth cap in impact traversal — prevents runaway Cypher on deeply-connected graphs
 - [Phase 02-core-graph]: min(length(p)) for depth instead of shortestPath() — simpler Cypher, equivalent correctness
 - [Phase 02-core-graph]: Label-grouped impact tree display — grouping by type (Endpoint, Test) is more actionable than by depth
+- [Phase 03-full-cli]: cmd.optsWithGlobals() not this.optsWithGlobals(): arrow functions don't bind this, captured cmd variable is cleaner
+- [Phase 03-full-cli]: Null spinner when --json: prevents ora spinner text from contaminating JSON stdout
+- [Phase 03-full-cli]: ENTRY_POINT_LABELS Set(['Endpoint','Service','Test','File']): excluded from dead-code results because they have no callers by architectural design
 
 ### Pending Todos
 
@@ -98,6 +102,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-09T08:17:29.695Z
-Stopped at: Completed 02-core-graph-02-02-PLAN.md
+Last session: 2026-03-09T09:08:17.343Z
+Stopped at: Completed 03-full-cli-01-PLAN.md
 Resume file: None

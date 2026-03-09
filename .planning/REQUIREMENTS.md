@@ -43,8 +43,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Advanced
 
-- [ ] **ADVN-01**: All CLI commands support `--json` flag for machine-readable output (CI integration)
-- [ ] **ADVN-02**: User can run `codegraph dead-code` to detect nodes with zero incoming edges (unused code candidates)
+- [x] **ADVN-01**: All CLI commands support `--json` flag for machine-readable output (CI integration)
+- [x] **ADVN-02**: User can run `codegraph dead-code` to detect nodes with zero incoming edges (unused code candidates)
 - [ ] **ADVN-03**: User can run `codegraph check` in PR workflows to detect breaking changes against the current graph
 
 ## v2 Requirements
@@ -101,8 +101,8 @@ Deferred to future release. Tracked but not in current roadmap.
 | IMPT-02 | Phase 2 | Complete |
 | IMPT-03 | Phase 2 | Complete |
 | QURY-01 | Phase 3 | Pending |
-| ADVN-01 | Phase 3 | Pending |
-| ADVN-02 | Phase 3 | Pending |
+| ADVN-01 | Phase 3 | Complete |
+| ADVN-02 | Phase 3 | Complete |
 | ADVN-03 | Phase 3 | Pending |
 | AIML-01 | Phase 4 | Pending |
 | AIML-02 | Phase 4 | Pending |
