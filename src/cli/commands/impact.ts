@@ -74,6 +74,8 @@ export function makeImpactCommand(): Command {
   cmd.argument('<symbol>', 'Symbol name or partial name to analyze (uses CONTAINS matching)')
 
   cmd.action(async (symbol: string) => {
+    const opts = cmd.optsWithGlobals<{ json?: boolean }>()
+
     try {
       await readConfig()
     } catch {
@@ -83,7 +85,11 @@ export function makeImpactCommand(): Command {
 
     try {
       const result = await getImpact(symbol)
-      printImpactTree(result)
+      if (opts.json) {
+        console.log(JSON.stringify(result, null, 2))
+      } else {
+        printImpactTree(result)
+      }
     } finally {
       await closeDriver()
     }

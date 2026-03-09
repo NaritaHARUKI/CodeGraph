@@ -15,6 +15,8 @@ export function makeSyncCommand(): Command {
   cmd.description('Parse all project files and sync them to the Neo4j graph')
 
   cmd.action(async () => {
+    const opts = cmd.optsWithGlobals<{ json?: boolean }>()
+
     let config
     try {
       config = await readConfig()
@@ -23,23 +25,30 @@ export function makeSyncCommand(): Command {
       process.exit(1)
     }
 
-    const spinner = ora('Syncing project...').start()
+    // When --json is set, suppress spinner to avoid contaminating stdout
+    const spinner = opts.json ? null : ora('Syncing project...').start()
 
     try {
       const result = await syncProject(config, (file) => {
-        spinner.text = 'Syncing: ' + file.split('/').pop()
+        if (spinner) {
+          spinner.text = 'Syncing: ' + file.split('/').pop()
+        }
       })
 
-      spinner.succeed('Sync complete')
-      console.log(`
+      if (opts.json) {
+        console.log(JSON.stringify(result, null, 2))
+      } else {
+        spinner?.succeed('Sync complete')
+        console.log(`
   Scanned: ${result.scanned}
   Parsed:  ${result.parsed}
   Skipped: ${result.skipped}
   Deleted: ${result.deleted}
   Errors:  ${result.errors}
 `)
+      }
     } catch (err) {
-      spinner.fail('Sync failed')
+      spinner?.fail('Sync failed')
       console.error(err instanceof Error ? err.message : String(err))
       process.exit(1)
     } finally {

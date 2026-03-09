@@ -10,6 +10,7 @@ program
   .name('codegraph')
   .description('AI-native code dependency graph for impact analysis')
   .version('0.1.0')
+  .option('--json', 'machine-readable JSON output (for CI pipelines)')
 
 program.addCommand(makeInitCommand())
 program.addCommand(makeStatusCommand())
