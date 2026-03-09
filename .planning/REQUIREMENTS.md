@@ -15,9 +15,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Sync
 
-- [ ] **SYNC-01**: User can run `codegraph sync` to parse all project files via AI and populate the Neo4j graph with nodes and edges
-- [ ] **SYNC-02**: Subsequent `codegraph sync` runs only re-parse changed files (incremental sync via file hash tracking)
-- [ ] **SYNC-03**: Sync correctly handles deleted files by removing orphaned nodes from the graph (mark-and-sweep)
+- [x] **SYNC-01**: User can run `codegraph sync` to parse all project files via AI and populate the Neo4j graph with nodes and edges
+- [x] **SYNC-02**: Subsequent `codegraph sync` runs only re-parse changed files (incremental sync via file hash tracking)
+- [x] **SYNC-03**: Sync correctly handles deleted files by removing orphaned nodes from the graph (mark-and-sweep)
 - [x] **SYNC-04**: AI parser extracts structured graph data (nodes and edges) from any language/framework using Claude structured outputs
 
 ### Graph Model
@@ -94,9 +94,9 @@ Deferred to future release. Tracked but not in current roadmap.
 | GRPH-01 | Phase 1 | Complete |
 | GRPH-02 | Phase 1 | Complete |
 | GRPH-03 | Phase 1 | Complete |
-| SYNC-01 | Phase 2 | Pending |
-| SYNC-02 | Phase 2 | Pending |
-| SYNC-03 | Phase 2 | Pending |
+| SYNC-01 | Phase 2 | Complete |
+| SYNC-02 | Phase 2 | Complete |
+| SYNC-03 | Phase 2 | Complete |
 | IMPT-01 | Phase 2 | Pending |
 | IMPT-02 | Phase 2 | Pending |
 | IMPT-03 | Phase 2 | Pending |

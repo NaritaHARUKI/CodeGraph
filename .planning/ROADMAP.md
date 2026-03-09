@@ -81,6 +81,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 3/3 | Complete |  |
-| 2. Core Graph | 0/2 | Planning | - |
+| 2. Core Graph | 1/2 | In Progress|  |
 | 3. Full CLI | 0/TBD | Not started | - |
 | 4. MCP Server | 0/TBD | Not started | - |

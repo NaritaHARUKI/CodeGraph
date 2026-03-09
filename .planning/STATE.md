@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-foundation-01-03-PLAN.md
-last_updated: "2026-03-09T07:32:46.743Z"
+stopped_at: Completed 02-core-graph-02-01-PLAN.md
+last_updated: "2026-03-09T08:12:02.389Z"
 last_activity: 2026-03-09 — Roadmap created, ready to begin Phase 1 planning
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 5
+  completed_plans: 4
   percent: 67
 ---
 
@@ -53,6 +53,7 @@ Progress: [███████░░░] 67%
 | Phase 01-foundation P01 | 3 | 2 tasks | 11 files |
 | Phase 01-foundation P02 | 7 | 2 tasks | 7 files |
 | Phase 01-foundation P03 | 3min | 2 tasks | 6 files |
+| Phase 02-core-graph P01 | 4min | 2 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -75,6 +76,10 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: z.toJSONSchema() for --json-schema flag: Zod v4 built-in avoids manual JSON Schema construction
 - [Phase 01-foundation]: stdio ['inherit','pipe','pipe'] for Claude CLI subprocess: stdin inherit prevents process hang
 - [Phase 01-foundation]: parseFile returns null on failure (not throws): callers check null, skip-and-warn strategy
+- [Phase 02-core-graph]: syncRunId via randomUUID() per sync run — each run gets unique ID for mark-and-sweep orphan detection
+- [Phase 02-core-graph]: sweepOrphans count-then-delete pattern — avoids empty write transactions
+- [Phase 02-core-graph]: writeGraph backward compatible with WriteGraphOptions — Phase 1 callers unaffected
+- [Phase 02-core-graph]: Sequential file processing in pipeline — prevents overwhelming Claude CLI subprocess
 
 ### Pending Todos
 
@@ -88,6 +93,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-09T07:27:39.622Z
-Stopped at: Completed 01-foundation-01-03-PLAN.md
+Last session: 2026-03-09T08:12:02.387Z
+Stopped at: Completed 02-core-graph-02-01-PLAN.md
 Resume file: None
