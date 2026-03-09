@@ -1,6 +1,7 @@
 import { Command } from 'commander'
 import { makeInitCommand } from './commands/init.js'
 import { makeStatusCommand } from './commands/status.js'
+import { makeSyncCommand } from './commands/sync.js'
 
 const program = new Command()
 
@@ -11,6 +12,7 @@ program
 
 program.addCommand(makeInitCommand())
 program.addCommand(makeStatusCommand())
+program.addCommand(makeSyncCommand())
 
 program.parseAsync(process.argv).catch((err: Error) => {
   console.error(err.message)
