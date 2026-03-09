@@ -29,7 +29,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The `.codegraph.json` config file is committable (no secrets) and controls project settings
   4. The AI parser extracts structured nodes and edges from any source file and Zod validates the output before any database write
   5. Re-running the parser on the same file produces identical graph output (determinism verified)
-**Plans**: TBD
+**Plans**: 3 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold, Zod graph schema, types, and config system
+- [ ] 01-02-PLAN.md — Docker manager, Neo4j client, schema constraints, and codegraph init command
+- [ ] 01-03-PLAN.md — Status command, AI parser (Claude CLI subprocess), graph writer, and determinism test
 
 ### Phase 2: Core Graph
 **Goal**: Users can sync their entire codebase into a graph and instantly see the full dependency chain affected by any change
@@ -71,7 +76,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/TBD | Not started | - |
+| 1. Foundation | 0/3 | Planning complete | - |
 | 2. Core Graph | 0/TBD | Not started | - |
 | 3. Full CLI | 0/TBD | Not started | - |
 | 4. MCP Server | 0/TBD | Not started | - |
